@@ -1,454 +1,539 @@
-/* Change this file to get your personal Portfolio */
-
-// To change portfolio colors globally go to the  _globalColor.scss file
+/* Personal Portfolio Configuration — Pranta Das */
 
 import emoji from "react-easy-emoji";
-import splashAnimation from "./assets/lottie/splashAnimation"; // Rename to your file name for custom animation
+import splashAnimation from "./assets/lottie/splashAnimation";
 
 // Splash Screen
-
 const splashScreen = {
-  enabled: true, // set false to disable splash screen
+  enabled: false, // Instant load for crisp modern UX
   animation: splashAnimation,
-  duration: 2000 // Set animation duration as per your animation
+  duration: 1500
 };
 
 // Summary And Greeting Section
-
 const illustration = {
-  animated: true // Set to false to use static SVG
+  animated: true
 };
 
 const greeting = {
-  username: "pranta Das",
-  title: "Hi all, I'm Pranta",
+  username: "Pranta Das",
+  title: "Hi, I'm Pranta Das",
+  roleTag: "Software & Mobile Application Developer",
+  location: "Kotowali, Chattogram, Bangladesh",
+  availability: "Open to Entry-Level Software & IT Roles",
   subTitle: emoji(
-    "A passionate Software Developer 🚀 having an experience of building Web and Mobile applications with React Native/ Flutter and some other cool libraries and frameworks."
+    "Computer Science & Engineering graduate of East Delta University (CGPA 3.68/4.00, Board of Trustees Merit Scholarship). Bringing mobile development internship experience, full-stack web & Flutter mobile projects, database engineering, and advanced Excel dashboard skills."
   ),
-resumeLink:
-  "https://drive.google.com/uc?export=download&id=1bcxkJid_c9fpf6HGrES3gK-moYa8ldWm", // Set to empty to hide the button
-  displayGreeting: true // Set false to hide this section, defaults to true
+  highlights: [
+    {label: "CGPA", value: "3.68 / 4.00"},
+    {label: "Scholarship", value: "Board of Trustees Merit"},
+    {label: "Internship", value: "Stamasoft Technologies"},
+    {label: "Hackathon", value: "Runner-up EDU 2025"}
+  ],
+  resumeLink: "/Pranta_Das_CV.pdf",
+  displayGreeting: true
 };
 
 // Social Media Links
-
 const socialMediaLinks = {
   github: "https://github.com/DasBytes",
-  linkedin: "www.linkedin.com/in/pranta-das-4a08a3298",
-  gmail: "prantadas85463@gmail.com",
+  linkedin: "https://www.linkedin.com/in/pranta-das-4a08a3298/",
+  gmail: "mailto:prantadas85463@gmail.com",
   facebook: "https://www.facebook.com/pranta.das.948494",
-  Instagram: "https://www.instagram.com/_prantadas_/",
-  // Instagram, Twitter and Kaggle are also supported in the links!
-  // To customize icons and social links, tweak src/components/SocialMedia
-  display: true // Set true to display this section, defaults to false
+  instagram: "https://www.instagram.com/_prantadas__/",
+  display: true
 };
 
 // Skills Section
-
 const skillsSection = {
-  title: "What I do",
-  subTitle: "PASSIONATE MOBILE APP DEVELOPER FOCUSED ON BUILDING REAL WORLD PROJECTS",
+  title: "Core Skills & Tech Stack",
+  subTitle:
+    "FULL-STACK WEB, CROSS-PLATFORM MOBILE, DATABASES & DATA REPORTING",
   skills: [
     emoji(
-      "⚡ Develop responsive and interactive user interfaces for web and mobile applications"
+      "⚡ Build full-stack web applications with React.js, Node.js, Express.js, and JWT authentication"
     ),
-    emoji("⚡ Build cross-platform mobile apps using Flutter with clean UI/UX"),
     emoji(
-      "⚡ Integrate backend services such as Firebase and SQL databases for authentication, data storage and deployment"
+      "⚡ Develop cross-platform mobile apps with Flutter & Dart backed by Firebase and Supabase"
+    ),
+    emoji(
+      "⚡ Design relational & NoSQL schemas in PostgreSQL, MongoDB, Supabase, and Firebase"
+    ),
+    emoji(
+      "⚡ Create SQL queries and Advanced Microsoft Excel dashboards (Pivot Tables, INDEX-MATCH, SUMIFS, Dual-Axis Charts)"
     )
   ],
 
-  /* Make Sure to include correct Font Awesome Classname to view your icon
-https://fontawesome.com/icons?d=gallery */
+  skillCategories: [
+    {
+      category: "Application Development",
+      icon: "fas fa-layer-group",
+      items: [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "Flutter",
+        "JWT Authentication"
+      ]
+    },
+    {
+      category: "Databases",
+      icon: "fas fa-database",
+      items: ["PostgreSQL", "MongoDB", "Supabase", "Firebase"]
+    },
+    {
+      category: "Data & Reporting",
+      icon: "fas fa-chart-line",
+      items: [
+        "SQL",
+        "Pivot Tables",
+        "Excel Dashboards",
+        "INDEX-MATCH",
+        "SUMIFS & COUNTIFS",
+        "Conditional Formatting",
+        "Data Validation",
+        "Dual-Axis Charts"
+      ]
+    },
+    {
+      category: "Programming Languages",
+      icon: "fas fa-code",
+      items: ["C++", "JavaScript", "Dart", "HTML", "CSS"]
+    },
+    {
+      category: "Office Tools",
+      icon: "fas fa-file-alt",
+      items: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"]
+    }
+  ],
 
   softwareSkills: [
     {
-      skillName: "html-5",
-      fontAwesomeClassname: "fab fa-html5"
+      skillName: "React.js",
+      fontAwesomeClassname: "fab fa-react"
     },
     {
-      skillName: "css3",
-      fontAwesomeClassname: "fab fa-css3-alt"
-    },
-    {
-      skillName: "sass",
-      fontAwesomeClassname: "fab fa-sass"
+      skillName: "Node.js",
+      fontAwesomeClassname: "fab fa-node"
     },
     {
       skillName: "JavaScript",
       fontAwesomeClassname: "fab fa-js"
     },
     {
-      skillName: "reactjs",
-      fontAwesomeClassname: "fab fa-react"
-    },
-    {
-      skillName: "nodejs",
-      fontAwesomeClassname: "fab fa-node"
-    },
-    {
-      skillName: "flutter",
+      skillName: "Flutter",
       fontAwesomeClassname: "fas fa-mobile-alt"
     },
     {
-      skillName: "dart",
+      skillName: "Dart / C++",
       fontAwesomeClassname: "fas fa-code"
     },
     {
-      skillName: "npm",
-      fontAwesomeClassname: "fab fa-npm"
-    },
-    {
-      skillName: "sql-database",
+      skillName: "SQL / Postgres",
       fontAwesomeClassname: "fas fa-database"
     },
     {
-      skillName: "firebase",
+      skillName: "Firebase",
       fontAwesomeClassname: "fas fa-fire"
     },
     {
-      skillName: "git",
+      skillName: "Excel Analytics",
+      fontAwesomeClassname: "fas fa-file-excel"
+    },
+    {
+      skillName: "HTML5",
+      fontAwesomeClassname: "fab fa-html5"
+    },
+    {
+      skillName: "CSS3",
+      fontAwesomeClassname: "fab fa-css3-alt"
+    },
+    {
+      skillName: "Git",
       fontAwesomeClassname: "fab fa-git-alt"
     },
     {
-      skillName: "github",
+      skillName: "GitHub",
       fontAwesomeClassname: "fab fa-github"
     }
   ],
-  display: true // Set false to hide this section, defaults to true
+  display: true
 };
-// Education Section
 
+// Education Section
 const educationInfo = {
-  display: true, // Set false to hide this section, defaults to true
+  display: true,
   schools: [
     {
-      schoolName: "East Delta University",
+      schoolName: "East Delta University, Chattogram",
       logo: require("./assets/images/East delta.png"),
       subHeader: "B.Sc. in Computer Science and Engineering",
-      duration: "September 2022 - Present",
-      desc: "Currently pursuing undergraduate studies with a focus on software development, mobile app development, and problem solving.",
+      duration: "Sep 2022 – Dec 2026",
+      desc: "CGPA: 3.68 / 4.00 — Recipient of the Board of Trustees Merit Scholarship.",
       descBullets: [
-        "CGPA: 3.63 out of 4.00",
+        "CGPA: 3.68 / 4.00 | Board of Trustees Merit Scholarship",
         "Relevant coursework: Data Structures, Algorithms, Database Systems, Software Engineering"
       ]
     },
     {
-      schoolName: "Kazem  Ali School And College",
+      schoolName: "Kazem Ali School and College",
       logo: require("./assets/images/kasc.png"),
-      subHeader: "Higher Secondary Certificate (HSC)",
-      duration: "2019 - 2021",
-      desc: "Completed higher secondary education with a science background.",
-      // descBullets: [
-      //   "Focused on Physics, Chemistry, Mathematics",
-      //   "Built strong analytical and problem-solving foundation"
-      // ]
+      subHeader: "HSC, Science",
+      duration: "2021",
+      desc: "Higher Secondary Certificate in Science with GPA 5.00 / 5.00.",
+      descBullets: ["GPA: 5.00 / 5.00 (Science)"]
     },
     {
       schoolName: "Alkaran Nur Ahmed City Corporation High School",
       logo: require("./assets/images/Alkaran school.png"),
-      subHeader: "Secondary School Certificate (SSC)",
-      duration: "2017 - 2019",
-      desc: "Completed secondary education.",
-      // descBullets: [
-      //   "Developed interest in technology and programming",
-      //   "Strong academic performance"
-      // ]
+      subHeader: "SSC, Science",
+      duration: "2019",
+      desc: "Secondary School Certificate in Science with GPA 4.39 / 5.00.",
+      descBullets: ["GPA: 4.39 / 5.00 (Science)"]
     }
   ]
 };
 
-// Your top 3 proficient stacks/tech experience
-
+// Proficiency Section
 const techStack = {
-  viewSkillBars: true, //Set it to true to show Proficiency Section
+  viewSkillBars: true,
   experience: [
     {
-      Stack: "Backend", //Insert stack or technology you have experience in
-      progressPercentage: "80%" //Insert relative proficiency in percentage
+      Stack: "Full-Stack Web & Mobile (React.js / Flutter / Node.js)",
+      progressPercentage: "85%"
     },
     {
-      Stack: "Frontend",
-      progressPercentage: "60%"
+      Stack: "Databases & Backend (PostgreSQL / MongoDB / Supabase / Firebase)",
+      progressPercentage: "80%"
     },
     {
-      Stack: "Programming",
-      progressPercentage: "50%"
+      Stack: "Data & Reporting (SQL / Advanced Excel Dashboards)",
+      progressPercentage: "85%"
     }
   ],
-  displayCodersrank: false // Set true to display codersrank badges section need to changes your username in src/containers/skillProgress/skillProgress.js:17:62, defaults to false
+  displayCodersrank: false
 };
 
-// Work experience section
-
+// Work Experience Section
 const workExperiences = {
-  display: false, //Set it to true to show workExperiences Section
+  display: true,
   experience: [
     {
-      role: "Software Engineer",
-      company: "Facebook",
-      companylogo: require("./assets/images/facebookLogo.png"),
-      date: "June 2018 – Present",
-      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      role: "Mobile Application Development Intern",
+      company: "Stamasoft Technologies",
+      location: "Chattogram, Bangladesh",
+      companylogo: require("./assets/images/stamasoft.png"),
+      date: "Oct 2023 – Dec 2023",
+      desc: "Developed mobile application features during a three-month internship in Chattogram.",
       descBullets: [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
+        "Developed mobile application features during a three-month internship."
       ]
-    },
-    {
-      role: "Front-End Developer",
-      company: "Quora",
-      companylogo: require("./assets/images/quoraLogo.png"),
-      date: "May 2017 – May 2018",
-      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    },
-    {
-      role: "Software Engineer Intern",
-      company: "Airbnb",
-      companylogo: require("./assets/images/airbnbLogo.png"),
-      date: "Jan 2015 – Sep 2015",
-      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
     }
   ]
 };
 
-/* Your Open Source Section to View Your Github Pinned Projects
-To know how to get github key look at readme.md */
-
+// Open Source / GitHub Profile
 const openSource = {
-  showGithubProfile: "true", // Set true or false to show Contact profile using Github, defaults to true
-  display: true // Set false to hide this section, defaults to true
+  showGithubProfile: "true",
+  display: true
 };
 
+// Projects Section
 const bigProjects = {
-  display: true,                    // ← ONE display key only (removed the second one)
-  title: "Projects",
-  subtitle: "PROJECTS I HAVE BUILT TO APPLY MY SKILLS IN REAL-WORLD SCENARIOS",
+  display: true,
+  title: "Featured Projects",
+  subtitle:
+    "REAL-WORLD WEB, MOBILE, AI & IOT APPLICATIONS BUILT WITH MODERN STACKS",
   projects: [
-
-    {
-      image: require("./assets/images/harvestguard.png"),
-      projectName: "HarvestGuard – Smart Farming Assistant",
-      projectDesc: "AI-powered agriculture system with weather integration, crop tracking, and plant disease detection for Bangladeshi farmers.",
-      footerLink: [
-        { name: "View Code",    url: "https://github.com/DasBytes/harvestguard-bd" },
-        { name: "View Website", url: "https://harvestguard-bd.netlify.app/" } 
-      ]
-    },
-
     {
       image: require("./assets/images/travel.png"),
-      projectName: "Travel Booking System (MERN)",
-      projectDesc: "Full-featured tours and travel booking platform with authentication, booking, search and review system.",
+      projectName: "Tours and Travels Booking Website",
+      category: "Full-Stack Web",
+      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT"],
+      projectDesc:
+        "Developed a full-stack booking platform with secure JWT authentication, tour listings, booking management, and user reviews.",
       footerLink: [
-        { name: "View Code",    url: "https://github.com/DasBytes/Travel-Booking-System" },
-         { name: "View Website", url: "https://travel-booking-bd.netlify.app/home" } 
+        {
+          name: "View Code",
+          url: "https://github.com/DasBytes/Travel-Booking-System"
+        },
+        {
+          name: "View Website",
+          url: "https://travel-booking-bd.netlify.app/home"
+        }
       ]
     },
-
+    {
+      image: require("./assets/images/harvestguard.png"),
+      projectName: "HarvestGuard-BD",
+      category: "Mobile Apps",
+      techStack: ["Flutter", "Firebase", "OpenWeather API"],
+      projectDesc:
+        "Designed a system to reduce post-harvest food loss through tracking, monitoring, and environmental data integration.",
+      footerLink: [
+        {
+          name: "View Code",
+          url: "https://github.com/DasBytes/harvestguard-bd"
+        },
+        {
+          name: "View Website",
+          url: "https://harvestguard-bd.netlify.app/"
+        }
+      ]
+    },
     {
       image: require("./assets/images/social.png"),
-      projectName: "Full Stack Social Media App",
-      projectDesc: "Social platform with post, comment, reaction and profile features built using React Native, Node.js and Supabase.",
+      projectName: "Social Media Application",
+      category: "Full-Stack Web",
+      techStack: ["React.js", "Node.js", "Supabase", "PostgreSQL"],
+      projectDesc:
+        "Built posts, comments, user profiles, media sharing, and real-time updates.",
       footerLink: [
-        { name: "View Code", url: "https://github.com/DasBytes/Full-stack-social-media-app" }
-        // No live website — mobile app, not hosted
+        {
+          name: "View Code",
+          url: "https://github.com/DasBytes/Full-stack-social-media-app"
+        }
       ]
     },
-
     {
       image: require("./assets/images/chat.png"),
-      projectName: "Flutter Firebase Chat App",
-      projectDesc: "Real-time group chat app with authentication and messaging using Flutter and Firebase.",
+      projectName: "ChatApp",
+      category: "Mobile Apps",
+      techStack: ["Flutter", "Dart", "Firebase"],
+      projectDesc:
+        "Developed real-time messaging with group conversations and secure authentication.",
       footerLink: [
-        { name: "View Code", url: "https://github.com/DasBytes/chatappFirebase" }
-        // No live website — mobile app
+        {
+          name: "View Code",
+          url: "https://github.com/DasBytes/chatappFirebase"
+        }
       ]
     },
-
-    {
-      image: require("./assets/images/smarthome.png"),
-      projectName: "Smart Home Automation (IoT)",
-      projectDesc: "Android-based IoT system to control fan and light using Firebase, NodeMCU and real-time data.",
-      footerLink: [
-        { name: "View Code", url: "https://github.com/DasBytes/Smart-Home-Automation" }
-        // No live website — hardware/IoT project
-      ]
-    },
-
-    {
-      image: require("./assets/images/imagevault.png"),
-      projectName: "My Image Vault",
-      projectDesc: "Android app for secure cloud-based image storage and management built using Java.",
-      footerLink: [
-        { name: "View Code", url: "https://github.com/DasBytes/my-image-vault" }
-      ]
-    },
-
-    {
-      image: require("./assets/images/weather.png"),
-      projectName: "Weather App",
-      projectDesc: "Weather forecasting app using API integration with clean and responsive UI.",
-      footerLink: [
-        { name: "View Code",    url: "https://github.com/DasBytes/Weather-App" },
-        // { name: "View Website", url: "https://weather.example.com" } // ← add if hosted
-      ]
-    },
-
-    {
-      image: require("./assets/images/doctor.png"),
-      projectName: "Doctor Portfolio Website",
-      projectDesc: "A professional portfolio website designed for doctors with modern UI and responsive layout.",
-      footerLink: [
-        { name: "View Code",    url: "https://github.com/DasBytes/doctor_portfolio" },
-        // { name: "View Website", url: "https://doctor.example.com" } // ← add if hosted
-      ]
-    },
-
     {
       image: require("./assets/images/depression.png"),
       projectName: "Banglish Depression Classifier",
-      projectDesc: "Three-stage NLP-based system to detect depression in Banglish social media text using TensorFlow, Keras, and scikit-learn.",
+      category: "AI & IoT",
+      techStack: ["Python", "TensorFlow", "Keras", "scikit-learn"],
+      projectDesc:
+        "Three-stage NLP-based system to detect depression in Banglish social media text.",
       footerLink: [
-        { name: "View Code", url: "https://github.com/DasBytes/three-stage-banglish-depression-classifier" }
+        {
+          name: "View Code",
+          url: "https://github.com/DasBytes/three-stage-banglish-depression-classifier"
+        }
       ]
     },
-
+    {
+      image: require("./assets/images/smarthome.png"),
+      projectName: "Smart Home Automation (IoT)",
+      category: "AI & IoT",
+      techStack: ["Android", "Firebase", "NodeMCU", "IoT"],
+      projectDesc:
+        "Android-based IoT system to control fan and light using Firebase, NodeMCU, and real-time data.",
+      footerLink: [
+        {
+          name: "View Code",
+          url: "https://github.com/DasBytes/Smart-Home-Automation"
+        }
+      ]
+    },
+    {
+      image: require("./assets/images/imagevault.png"),
+      projectName: "My Image Vault",
+      category: "Mobile Apps",
+      techStack: ["Java", "Android", "Cloud Storage"],
+      projectDesc:
+        "Android app for secure cloud-based image storage and management built using Java.",
+      footerLink: [
+        {
+          name: "View Code",
+          url: "https://github.com/DasBytes/my-image-vault"
+        }
+      ]
+    },
+    {
+      image: require("./assets/images/weather.png"),
+      projectName: "Weather App",
+      category: "Full-Stack Web",
+      techStack: ["JavaScript", "Weather API", "HTML", "CSS"],
+      projectDesc:
+        "Weather forecasting app using API integration with clean and responsive UI.",
+      footerLink: [
+        {
+          name: "View Code",
+          url: "https://github.com/DasBytes/Weather-App"
+        }
+      ]
+    },
+    {
+      image: require("./assets/images/doctor.png"),
+      projectName: "Doctor Portfolio Website",
+      category: "Full-Stack Web",
+      techStack: ["HTML", "CSS", "JavaScript"],
+      projectDesc:
+        "A professional portfolio website designed for doctors with modern UI and responsive layout.",
+      footerLink: [
+        {
+          name: "View Code",
+          url: "https://github.com/DasBytes/doctor_portfolio"
+        }
+      ]
+    }
   ]
-  // ↑ NO second `display: true` here — that was the duplication bug
 };
 
-
 // Achievement Section
-// Include certificates, talks etc
 const achievementSection = {
   title: emoji("Achievements & Certifications 🏆"),
   subtitle:
-    "Hackathons, Certifications, and Academic Achievements I have earned so far!",
+    "Hackathon honors, technical certifications, and academic recognition",
 
   achievementsCards: [
     {
       title: "Runner-up – EDU Engineering Day Hackathon 2025",
-      subtitle: "Secured 2nd place in a competitive engineering hackathon.",
+      subtitle:
+        "Secured 2nd place as part of a team in a competitive university engineering hackathon.",
       image: require("./assets/images/hackathon.png"),
       imageAlt: "EDU Hackathon Award",
       footerLink: [
-        { name: "View Details", url: "https://www.linkedin.com/posts/pranta-das-4a08a3298_engineeringday-world-programming-activity-7309617982551244800-fxv7?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEgI4PgB_LcL49eKfRAZ4ZLMOruNj_TA4IM" } // optional link to award letter
+        {
+          name: "View Details",
+          url: "https://www.linkedin.com/posts/pranta-das-4a08a3298_engineeringday-world-programming-activity-7309617982551244800-fxv7?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEgI4PgB_LcL49eKfRAZ4ZLMOruNj_TA4IM"
+        }
       ]
     },
     {
       title: "Machine Learning with Python – IBM",
-      subtitle: "Completed Machine Learning course from IBM, gaining hands-on experience in Python and ML algorithms.",
+      subtitle:
+        "Completed Machine Learning with Python course from IBM with hands-on experience in ML algorithms.",
       image: require("./assets/images/mlCert.png"),
       imageAlt: "IBM ML Certificate",
       footerLink: [
-        { name: "View Certificate", url: "https://www.coursera.org/account/accomplishments/verify/N9WYVEKGQPPK" } // optional certificate link
+        {
+          name: "View Certificate",
+          url: "https://www.coursera.org/account/accomplishments/verify/N9WYVEKGQPPK"
+        }
       ]
     },
     {
-      title: "React Native Practical Guide [2025]",
-      subtitle: "Completed React Native course conducted by Maximilian Schwarzmüller.",
+      title: "React Native Practical Guide – Maximilian Schwarzmüller",
+      subtitle:
+        "Completed comprehensive React Native mobile development course conducted by Maximilian Schwarzmüller.",
       image: require("./assets/images/reactNative.png"),
       imageAlt: "React Native Certificate",
       footerLink: [
-        { name: "View Certificate", url: "https://drive.google.com/file/d/1yxWORjwa4BdI2FlcE7cDygXWYo6JIqSZ/view?usp=sharing" } // optional certificate link
+        {
+          name: "View Certificate",
+          url: "https://drive.google.com/file/d/1yxWORjwa4BdI2FlcE7cDygXWYo6JIqSZ/view?usp=sharing"
+        }
       ]
     },
     {
-      title: "JavaScript Workshop – Ostad",
-      subtitle: "Completed JavaScript Workshop for Absolute Beginners conducted by Ostad.",
+      title: "JavaScript Workshop for Absolute Beginners – Ostad",
+      subtitle:
+        "Completed JavaScript Workshop for Absolute Beginners conducted by Ostad.",
       image: require("./assets/images/jsWorkshop.png"),
       imageAlt: "JavaScript Workshop Certificate",
       footerLink: [
-        { name: "View Certificate", url: "https://ostad.app/share/certificate/c24959-pranta-das" } // optional certificate link
+        {
+          name: "View Certificate",
+          url: "https://ostad.app/share/certificate/c24959-pranta-das"
+        }
       ]
     }
   ],
 
-  display: true // Set false to hide this section
+  display: true
+};
+
+// Activities & Languages Section (from CV)
+const activitiesSection = {
+  display: true,
+  title: "Activities & Languages",
+  subtitle: "CAMPUS LEADERSHIP, VOLUNTEERING & COMMUNICATION",
+  activities: [
+    {
+      title: "General Member",
+      organization: "East Delta University Computer Club",
+      period: "Aug 2023 – Present",
+      icon: "fas fa-users"
+    },
+    {
+      title: "Event Volunteer",
+      organization: "EDU Programming Contest 2023 & EDU Gaming Fest 2024",
+      period: "2023 – 2024",
+      icon: "fas fa-hands-helping"
+    },
+    {
+      title: "Contest Participant",
+      organization: "EDU Programming Contest",
+      period: "Mar 2024",
+      icon: "fas fa-terminal"
+    }
+  ],
+  languages: [
+    {
+      name: "Bangla",
+      level: "Native"
+    },
+    {
+      name: "English",
+      level: "Professional"
+    }
+  ]
 };
 
 // Blogs Section
-
 const blogSection = {
   title: "Blogs",
   subtitle:
     "With Love for Developing cool stuff, I love to write and teach others what I have learnt.",
-  displayMediumBlogs: "true", // Set true to display fetched medium blogs instead of hardcoded ones
-  blogs: [
-    {
-      url: "https://blog.usejournal.com/create-a-google-assistant-action-and-win-a-google-t-shirt-and-cloud-credits-4a8d86d76eae",
-      title: "Win a Google Assistant Tshirt and $200 in Google Cloud Credits",
-      description:
-        "Do you want to win $200 and Google Assistant Tshirt by creating a Google Assistant Action in less then 30 min?"
-    },
-    {
-      url: "https://medium.com/@saadpasta/why-react-is-the-best-5a97563f423e",
-      title: "Why REACT is The Best?",
-      description:
-        "React is a JavaScript library for building User Interface. It is maintained by Facebook and a community of individual developers and companies."
-    }
-  ],
-  display: false // Set false to hide this section, defaults to true
+  displayMediumBlogs: "true",
+  blogs: [],
+  display: false
 };
 
 // Talks Sections
-
 const talkSection = {
   title: "TALKS",
   subtitle: emoji(
     "I LOVE TO SHARE MY LIMITED KNOWLEDGE AND GET A SPEAKER BADGE 😅"
   ),
-
-  talks: [
-    {
-      title: "Build Actions For Google Assistant",
-      subtitle: "Codelab at GDG DevFest Karachi 2019",
-      slides_url: "https://bit.ly/saadpasta-slides",
-      event_url: "https://www.facebook.com/events/2339906106275053/"
-    }
-  ],
-  display: false // Set false to hide this section, defaults to true
+  talks: [],
+  display: false
 };
 
 // Podcast Section
-
 const podcastSection = {
   title: emoji("Podcast 🎙️"),
   subtitle: "I LOVE TO TALK ABOUT MYSELF AND TECHNOLOGY",
-
-  // Please Provide with Your Podcast embeded Link
-  podcast: [
-    "https://anchor.fm/codevcast/embed/episodes/DevStory---Saad-Pasta-from-Karachi--Pakistan-e9givv/a-a15itvo"
-  ],
-  display: false // Set false to hide this section, defaults to true
+  podcast: [],
+  display: false
 };
 
 // Resume Section
 const resumeSection = {
   title: "Resume",
   subtitle: "Feel free to download my resume",
-
-  // Please Provide with Your Podcast embeded Link
-  display: true // Set false to hide this section, defaults to true
+  display: true
 };
 
 const contactInfo = {
-  title: emoji("Contact Me ☎️"),
+  title: emoji("Get In Touch"),
   subtitle:
-    "Discuss a project or just want to say hi? My Inbox is open for all.",
-  number: "+880120000000",
+    "Open to entry-level software development, mobile app, or IT roles. Feel free to reach out!",
+  location: "Kotowali, Chattogram, Bangladesh",
+  number: "+880 1748-953154",
   email_address: "prantadas85463@gmail.com"
 };
 
 // Twitter Section
-
 const twitterDetails = {
-  userName: "twitter", //Replace "twitter" with your twitter username without @
-  display: false // Set true to display this section, defaults to false
+  userName: "twitter",
+  display: false
 };
 
-const isHireable = false; // Set false if you are not looking for a job. Also isHireable will be display as Open for opportunities: Yes/No in the GitHub footer
+const isHireable = true;
 
 export {
   illustration,
@@ -462,6 +547,7 @@ export {
   openSource,
   bigProjects,
   achievementSection,
+  activitiesSection,
   blogSection,
   talkSection,
   podcastSection,

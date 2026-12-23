@@ -1,18 +1,20 @@
 import React, {useContext} from "react";
 import "./Contact.scss";
 import SocialMedia from "../../components/socialMedia/SocialMedia";
-import {illustration, contactInfo} from "../../portfolio";
+import {contactInfo} from "../../portfolio";
 import {Fade} from "react-reveal";
-import email from "../../assets/lottie/email";
-import DisplayLottie from "../../components/displayLottie/DisplayLottie";
 import StyleContext from "../../contexts/StyleContext";
 
 export default function Contact() {
   const {isDark} = useContext(StyleContext);
   return (
-    <Fade bottom duration={1000} distance="20px">
-      <div className="main contact-margin-top" id="contact">
-        <div className="contact-div-main">
+    <Fade bottom duration={800} distance="20px">
+      <section className="main contact-margin-top" id="contact">
+        <div
+          className={
+            isDark ? "contact-glass-card dark-card" : "contact-glass-card"
+          }
+        >
           <div className="contact-header">
             <h1 className="heading contact-title">{contactInfo.title}</h1>
             <p
@@ -24,46 +26,36 @@ export default function Contact() {
             >
               {contactInfo.subtitle}
             </p>
-            <div
-              className={
-                isDark ? "dark-mode contact-text-div" : "contact-text-div"
-              }
-            >
+            <div className="contact-info-grid">
+              {contactInfo.location && (
+                <div className="contact-info-pill">
+                  <i className="fas fa-map-marker-alt" />
+                  <span>{contactInfo.location}</span>
+                </div>
+              )}
               {contactInfo.number && (
-                <>
-                  <a
-                    className="contact-detail"
-                    href={"tel:" + contactInfo.number}
-                  >
-                    {contactInfo.number}
-                  </a>
-                  <br />
-                  <br />
-                </>
+                <a
+                  className="contact-info-pill"
+                  href={"tel:" + contactInfo.number.replace(/\s+/g, "")}
+                >
+                  <i className="fas fa-phone-alt" />
+                  <span>{contactInfo.number}</span>
+                </a>
               )}
               <a
-                className="contact-detail-email"
+                className="contact-info-pill"
                 href={"mailto:" + contactInfo.email_address}
               >
-                {contactInfo.email_address}
+                <i className="fas fa-envelope" />
+                <span>{contactInfo.email_address}</span>
               </a>
-              <br />
-              <br />
+            </div>
+            <div className="contact-social-wrap">
               <SocialMedia />
             </div>
           </div>
-          <div className="contact-image-div">
-            {illustration.animated ? (
-              <DisplayLottie animationData={email} />
-            ) : (
-              <img
-                alt="Man working"
-                src={require("../../assets/images/contactMailDark.svg")}
-              ></img>
-            )}
-          </div>
         </div>
-      </div>
+      </section>
     </Fade>
   );
 }

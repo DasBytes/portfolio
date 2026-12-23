@@ -1,4 +1,4 @@
-import React, {useContext} from "react";
+import React, {useContext, useState} from "react";
 import "./StartupProjects.scss";
 import {bigProjects} from "../../portfolio";
 import StyleContext from "../../contexts/StyleContext";
@@ -33,105 +33,143 @@ const ExternalLinkIcon = () => (
   </svg>
 );
 
+const CATEGORIES = ["All", "Full-Stack Web", "Mobile Apps", "AI & IoT"];
+
 export default function StartupProject() {
   const {isDark} = useContext(StyleContext);
+  const [activeCategory, setActiveCategory] = useState("All");
 
   if (!bigProjects.display) {
     return null;
   }
 
+  const filteredProjects =
+    activeCategory === "All"
+      ? bigProjects.projects
+      : bigProjects.projects.filter(p => p.category === activeCategory);
+
   return (
-    <div className="main" id="projects">
-      <div>
-        <h1 className="skills-heading">{bigProjects.title}</h1>
-        <p
-          className={
-            isDark
-              ? "dark-mode project-subtitle"
-              : "subTitle project-subtitle"
-          }
-        >
-          {bigProjects.subtitle}
-        </p>
+    <section className="main" id="projects">
+      <div className="projects-header-row">
+        <div>
+          <h1 className="skills-heading">{bigProjects.title}</h1>
+          <p
+            className={
+              isDark
+                ? "dark-mode project-subtitle"
+                : "subTitle project-subtitle"
+            }
+          >
+            {bigProjects.subtitle}
+          </p>
+        </div>
 
-        <div className="projects-container">
-          {bigProjects.projects.map((project, i) => {
-            const githubLink = project.footerLink?.[0]?.url;
-            const liveLink = project.footerLink?.[1]?.url;
+        <div className="project-filter-tabs" role="tablist">
+          {CATEGORIES.map(category => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setActiveCategory(category)}
+              className={`filter-tab-btn ${
+                activeCategory === category ? "active" : ""
+              } ${isDark ? "dark" : ""}`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      </div>
 
-            return (
-              <div
-                key={i}
-                className={
-                  isDark
-                    ? "dark-mode project-card project-card-dark"
-                    : "project-card project-card-light"
-                }
-              >
-                {project.image && (
-                  <div className="project-image">
-                    <img
-                      src={project.image}
-                      alt={project.projectName}
-                      className="card-image"
-                    />
+      <div className="projects-container">
+        {filteredProjects.map((project, i) => {
+          const githubLink = project.footerLink?.[0]?.url;
+          const liveLink = project.footerLink?.[1]?.url;
+
+          return (
+            <div
+              key={project.projectName + i}
+              className={
+                isDark
+                  ? "dark-mode project-card project-card-dark"
+                  : "project-card project-card-light"
+              }
+            >
+              {project.image && (
+                <div className="project-image">
+                  <img
+                    src={project.image}
+                    alt={project.projectName}
+                    className="card-image"
+                  />
+                  {project.category && (
+                    <span className="project-category-badge">
+                      {project.category}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              <div className="project-detail">
+                <h3 className={isDark ? "dark-mode card-title" : "card-title"}>
+                  {project.projectName}
+                </h3>
+
+                <p
+                  className={
+                    isDark ? "dark-mode card-subtitle" : "card-subtitle"
+                  }
+                >
+                  {project.projectDesc}
+                </p>
+
+                {project.techStack && project.techStack.length > 0 && (
+                  <div className="project-tech-pills">
+                    {project.techStack.map((tech, idx) => (
+                      <span key={idx} className="project-tech-pill">
+                        {tech}
+                      </span>
+                    ))}
                   </div>
                 )}
 
-                <div className="project-detail">
-                  <h5
-                    className={isDark ? "dark-mode card-title" : "card-title"}
-                  >
-                    {project.projectName}
-                  </h5>
+                <div className="project-card-footer">
+                  {githubLink && (
+                    <a
+                      href={githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={
+                        isDark
+                          ? "project-tag project-tag-code dark-mode"
+                          : "project-tag project-tag-code"
+                      }
+                    >
+                      <GithubIcon />
+                      <span>View Code</span>
+                    </a>
+                  )}
 
-                  <p
-                    className={
-                      isDark ? "dark-mode card-subtitle" : "card-subtitle"
-                    }
-                  >
-                    {project.projectDesc}
-                  </p>
-
-                  <div className="project-card-footer">
-                    {githubLink && (
-                      <a
-                        href={githubLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={
-                          isDark
-                            ? "project-tag project-tag-code dark-mode"
-                            : "project-tag project-tag-code"
-                        }
-                      >
-                        <GithubIcon />
-                        <span>View Code</span>
-                      </a>
-                    )}
-
-                    {liveLink && (
-                      <a
-                        href={liveLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={
-                          isDark
-                            ? "project-tag project-tag-live dark-mode"
-                            : "project-tag project-tag-live"
-                        }
-                      >
-                        <ExternalLinkIcon />
-                        <span>View Website</span>
-                      </a>
-                    )}
-                  </div>
+                  {liveLink && (
+                    <a
+                      href={liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={
+                        isDark
+                          ? "project-tag project-tag-live dark-mode"
+                          : "project-tag project-tag-live"
+                      }
+                    >
+                      <ExternalLinkIcon />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
                 </div>
               </div>
-            );
-          })}
-        </div>
+            </div>
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
 }

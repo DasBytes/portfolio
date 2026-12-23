@@ -1,70 +1,62 @@
 @import "../../_globalColor";
 
 .meter {
-  height: 20px;
+  height: 12px;
   position: relative;
   background: $progressBarBackground;
-  -moz-border-radius: 25px;
-  -webkit-border-radius: 25px;
-  border-radius: 25px;
+  border-radius: 999px;
+  overflow: hidden;
 }
+
 .meter > span {
   display: block;
   height: 100%;
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
-  border-top-left-radius: 20px;
-  border-bottom-left-radius: 20px;
-  background-color: $progressBarSpanBG;
+  border-radius: 999px;
+  background: $progressBarSpanBG;
   position: relative;
   overflow: hidden;
+  transition: width 0.8s ease;
 }
+
 .skill {
-  line-height: 3.5vw;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
 }
-.skill-bars {
-  font-size: 28px;
-  width: 40%;
+
+.skill > p {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 0.98rem;
+  margin: 0 0 0.45rem 0;
 }
+
+.skills-bar {
+  width: 100%;
+}
+
+.skills-image {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
 .skills-container {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 3rem;
   width: 90%;
-  padding: 20px 10px;
-  margin: 0px auto;
-  margin-top: 2rem;
-}
-.skills-container > * {
-  flex: 1;
-  margin-bottom: 30px;
-}
-.skills-image > img {
-  margin-left: 80px;
-  max-width: 90%;
-  height: auto;
+  max-width: 1240px;
+  padding: 1.5rem 1rem 2.5rem;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
-/* Media Query */
-
-@media (max-width: 1456px) {
-  .skills-bar {
-    line-height: 4rem;
-  }
-  .skills-image {
-    display: none;
-    order: 2;
-  }
-}
-
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .skills-container {
-    flex-direction: column;
-  }
-  .skills-bar {
-    line-height: 3rem;
-    margin: 20px;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
   .skills-image {
     display: none;
-    order: 2;
   }
 }

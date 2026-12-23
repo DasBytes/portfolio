@@ -9,33 +9,41 @@ export default function WorkExperience() {
   const {isDark} = useContext(StyleContext);
   if (workExperiences.display) {
     return (
-      <div id="experience">
-        <Fade bottom duration={1000} distance="20px">
+      <section className="main" id="experience">
+        <Fade bottom duration={800} distance="20px">
           <div className="experience-container" id="workExperience">
-            <div>
-              <h1 className="experience-heading">Experiences</h1>
-              <div className="experience-cards-div">
-                {workExperiences.experience.map((card, i) => {
-                  return (
-                    <ExperienceCard
-                      key={i}
-                      isDark={isDark}
-                      cardInfo={{
-                        company: card.company,
-                        desc: card.desc,
-                        date: card.date,
-                        companylogo: card.companylogo,
-                        role: card.role,
-                        descBullets: card.descBullets
-                      }}
-                    />
-                  );
-                })}
-              </div>
+            <h1 className="experience-heading">Experience</h1>
+            <p
+              className={
+                isDark
+                  ? "dark-mode experience-subtitle"
+                  : "subTitle experience-subtitle"
+              }
+            >
+              PROFESSIONAL INTERNSHIP & INDUSTRY HANDS-ON WORK
+            </p>
+            <div className="experience-cards-div">
+              {workExperiences.experience.map((card, i) => {
+                return (
+                  <ExperienceCard
+                    key={i}
+                    isDark={isDark}
+                    cardInfo={{
+                      company: card.company,
+                      location: card.location,
+                      desc: card.desc,
+                      date: card.date,
+                      companylogo: card.companylogo,
+                      role: card.role,
+                      descBullets: card.descBullets
+                    }}
+                  />
+                );
+              })}
             </div>
           </div>
         </Fade>
-      </div>
+      </section>
     );
   }
   return null;

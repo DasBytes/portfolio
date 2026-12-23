@@ -1,64 +1,126 @@
 @import "../../_globalColor";
 
-.skills-main-div {
-  display: flex;
-  width: 100%;
-  overflow: hidden;
-}
-
-.skills-text-div {
-  margin-left: 50px;
-}
-
-.skills-main-div > * {
-  flex: 1;
-  margin-bottom: 30px;
-}
-
-.skills-image-div > img {
-  max-width: 100%;
-  height: auto;
+.skills-header-block {
+  margin-bottom: 1.5rem;
 }
 
 .skills-heading {
-  font-size: 56px;
-  font-weight: 400;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
 }
-.subTitle {
+
+.skills-text-subtitle {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #06b6d4 !important;
+  margin: 0 0 1.5rem 0;
+}
+
+.skill-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.skill-bento-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid $lightBorder1;
+  border-radius: 16px;
+  padding: 1.35rem;
+  box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.skill-bento-card.dark-card {
+  background: $darkSurface;
+  border: 1px solid $darkBorder1;
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.5);
+}
+
+.skill-bento-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(6, 182, 212, 0.45);
+}
+
+.skill-bento-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.skill-bento-title h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.skill-bento-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(99, 102, 241, 0.18));
+  color: #06b6d4;
+  font-size: 0.95rem;
+}
+
+.skill-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.22);
+  color: #0891b2;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dark-card .skill-pill {
+  color: #67e8f9;
+  background: rgba(6, 182, 212, 0.1);
+}
+
+.skill-pill:hover {
+  background: rgba(6, 182, 212, 0.2);
+  transform: translateY(-1px);
+}
+
+.skills-highlights-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.skills-text {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin: 0.25rem 0;
   color: $subTitle;
 }
 
-/* Media Query */
-@media (max-width: 1380px) {
-  .skills-heading {
-    font-size: 40px;
-  }
+.dark-mode.skills-text {
+  color: #cbd5e1;
 }
+
 @media (max-width: 768px) {
   .skills-heading {
-    font-size: 30px;
-    text-align: center;
-  }
-  .greeting-text-p {
-    font-size: 16px;
-    line-height: normal;
-  }
-  .skills-main-div {
-    flex-direction: column;
-  }
-  .skills-text-div {
-    margin-left: 0px;
-    margin: 20px;
-  }
-  .skills-text {
-    font-size: 16px;
-  }
-  .skills-text-subtitle {
-    font-size: 16px;
-    text-align: center;
-  }
-  .skills-image-div {
-    /* display: none; */
-    order: 2;
+    text-align: left;
   }
 }

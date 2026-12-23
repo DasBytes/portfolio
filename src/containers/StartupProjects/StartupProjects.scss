@@ -1,113 +1,220 @@
 @import "../../_globalColor";
 
-.card-image {
-  max-width: 100%;
-  height: auto;
-  width: 250px;
+.projects-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
 }
 
-.card-title {
-  color: $titleColor;
-  font-size: 22px;
-  line-height: 24px;
-  font-weight: 700;
-  margin: 15px 0 0 0;
+.project-subtitle {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #06b6d4 !important;
+  margin: 0;
 }
 
-.card-subtitle {
-  color: $cardSubtitle;
-  font-size: 17px;
-  line-height: 1.5rem;
+.project-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab-btn {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid $lightBorder1;
+  background: rgba(255, 255, 255, 0.75);
+  color: $textColor;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-tab-btn.dark {
+  background: $darkSurface;
+  border-color: $darkBorder1;
+  color: #cbd5e1;
+}
+
+.filter-tab-btn:hover {
+  border-color: #06b6d4;
+  color: #06b6d4;
+}
+
+.filter-tab-btn.active {
+  background: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(6, 182, 212, 0.45);
+}
+
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .project-card {
   display: flex;
   flex-direction: column;
-  background-color: $lightBackground2;
-  padding: 1.5rem;
-  border-radius: 10px;
-  border: 1px solid $lightBorder1;
-  justify-content: center;
-  min-width: 0;        /* ← CRITICAL FIX */
-  overflow: hidden;    /* ← CRITICAL FIX */
+  border-radius: 18px;
+  overflow: hidden;
+  min-width: 0;
   box-sizing: border-box;
+  transition: transform 0.28s ease, border-color 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
 .project-card-light {
-  box-shadow: $lightBoxShadowDark 0px 10px 30px -15px;
-  transition: all 0.3s ease;
+  background: $lightBackground2;
+  border: 1px solid $lightBorder1;
+  box-shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.14);
 }
 
 .project-card-dark {
-  box-shadow: 0px 10px 30px -15px $darkBoxShadow;
-  transition: all 0.25s ease;
+  background: $darkSurface;
+  border: 1px solid $darkBorder1;
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.65);
 }
 
-.project-card-light:hover {
-  box-shadow: $lightBoxShadowDark 0px 20px 30px -10px;
-}
-
-.project-card-dark:hover {
-  box-shadow: 0px 20px 30px -10px $darkBoxShadow;
-}
-
-.project-detail {
-  text-align: center;
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(6, 182, 212, 0.5);
 }
 
 .project-image {
   position: relative;
-  height: 250px;
+  height: 205px;
   overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background: rgba(15, 23, 42, 0.08);
 }
 
-.projects-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 1rem;
+.card-image {
   width: 100%;
-  box-sizing: border-box;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .card-image {
+  transform: scale(1.05);
+}
+
+.project-category-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(9, 13, 22, 0.75);
+  backdrop-filter: blur(8px);
+  color: #22d3ee;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.project-detail {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: left;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+}
+
+.card-subtitle {
+  color: $cardSubtitle;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin: 0 0 1rem 0;
+  flex: 1;
+}
+
+.dark-mode.card-subtitle {
+  color: #cbd5e1;
+}
+
+.project-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1.15rem;
+}
+
+.project-tech-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  color: #6366f1;
+}
+
+.dark-mode .project-tech-pill {
+  color: #a5b4fc;
+}
+
+.project-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
 }
 
 .project-card-footer .project-tag {
-  background: $buttonColor;
-  color: $lightBackground3;
-  vertical-align: middle;
-  align-items: center;
-  border-radius: 4px;
   display: inline-flex;
-  font-size: 0.75rem;
-  height: 2em;
-  justify-content: center;
-  white-space: nowrap;
-  line-height: 1.5;
-  margin: 0 0.5rem 0.5rem 0;
-  padding: 0 0.75em;
-  cursor: pointer;
-  transition: 0.2s ease-in;
+  align-items: center;
+  gap: 6px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.project-tag-code {
+  background: rgba(148, 163, 184, 0.14);
+  color: $textColor;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.project-tag-code.dark-mode {
+  color: #e2e8f0;
+}
+
+.project-tag-live {
+  background: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+  color: #ffffff;
+  border: none;
+}
+
+.project-tag:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
 }
 
 @media (max-width: 768px) {
-  .project-subtitle {
-    font-size: 16px;
-    text-align: center;
-  }
-
   .projects-container {
     grid-template-columns: 1fr;
-    padding: 0 1rem;
-  }
-
-  .project-card {
-    width: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .projects-container {
-    padding: 0 0.5rem;
   }
 }

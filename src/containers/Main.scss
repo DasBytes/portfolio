@@ -1,13 +1,45 @@
 @import "../_globalColor";
 
-.dark-mode {
+.portfolio-shell {
+  position: relative;
+  min-height: 100vh;
+  background-color: $lightBackground1;
+  color: $textColor;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(6, 182, 212, 0.1) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+.portfolio-shell.dark-mode {
   background-color: $darkBackground;
-  color: white;
-  transition: "0.1s";
+  color: $textColorDark;
+  background-image:
+    radial-gradient(at 15% 8%, rgba(6, 182, 212, 0.14) 0px, transparent 48%),
+    radial-gradient(at 85% 18%, rgba(99, 102, 241, 0.14) 0px, transparent 48%),
+    radial-gradient(at 50% 85%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+}
+
+.dark-mode {
+  background-color: transparent;
+  color: $textColorDark;
+  transition: color 0.25s ease;
 }
 
 .main {
-  width: 100%;
-  overflow-x: hidden;
+  width: 90%;
+  max-width: 1240px;
+  padding: 2.5rem 1rem;
+  margin: 0 auto;
+  overflow-x: visible;
   box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .main {
+    width: 94%;
+    padding: 2rem 0.5rem;
+  }
 }

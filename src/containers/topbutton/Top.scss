@@ -20,3 +20,13 @@
   background-color: $topButtonHover;
   transition: all ease-in-out 0.2s;
 }
+
+@media (max-width: 768px) {
+  #topButton {
+    bottom: 16px;
+    right: 16px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+}
